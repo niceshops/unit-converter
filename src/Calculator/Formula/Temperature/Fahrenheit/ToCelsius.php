@@ -34,7 +34,7 @@ class ToCelsius extends TemperatureFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         return $this->fahrenheit($value, $precision, 'sub');
     }

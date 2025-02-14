@@ -32,7 +32,7 @@ final class ToMicrometres extends AbstractFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $result = $this->calculator->mul($value, 1609000000);
 

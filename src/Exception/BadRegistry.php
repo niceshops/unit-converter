@@ -34,10 +34,10 @@ final class BadRegistry extends Exception
      * Create a new exception for duplicate units.
      *
      * @param string $symbol The symbol that is offending as a duplicate.
-     * @param Exception $previous
+     * @param Exception|null $previous
      * @return Exception
      */
-    public static function duplicate(string $symbol, Exception $previous = null): Exception
+    public static function duplicate(string $symbol, ?Exception $previous = null): Exception
     {
         return new self(
             "Unit '{$symbol}' is already registered. Please use a different notation or remove the conflicting unit",
@@ -50,10 +50,10 @@ final class BadRegistry extends Exception
      * Throw a new exception for an unknown type of unit.
      *
      * @param string $unit The type of unit that caused the error.
-     * @param Exception $previous
+     * @param Exception|null $previous
      * @return self|Exception
      */
-    public static function unknown(string $unit, Exception $previous = null): Exception
+    public static function unknown(string $unit, ?Exception $previous = null): Exception
     {
         return new self(
             "Unknown unit of measurement, '{$unit}'",

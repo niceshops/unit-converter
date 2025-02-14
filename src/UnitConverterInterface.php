@@ -28,13 +28,11 @@ interface UnitConverterInterface
      * Set the unit converters' value to be converted. This method is the first
      * method to be called in the chain of conversion methods.
      *
-     * @example $converter->convert(1)->from("in")->to("cm");
-     * @api
      * @param int|float|string $value The numerical value being converted.
-     * @param int $precision The decimal precision to be rounded to
+     * @param int|null $precision The decimal precision to be rounded to
      * @return UnitConverterInterface
      */
-    public function convert($value, int $precision = null): UnitConverterInterface;
+    public function convert($value, ?int $precision = null): UnitConverterInterface;
 
     /**
      * Set the unit converters' unit to be converted **from**. This method is the

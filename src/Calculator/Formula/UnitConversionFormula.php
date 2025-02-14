@@ -30,7 +30,7 @@ class UnitConversionFormula extends AbstractFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $mulResult = $this->calculator->mul($value, $fromUnits);
         $divResult = $this->calculator->div($mulResult, $toUnits);

@@ -32,7 +32,7 @@ class ToCelsius extends TemperatureFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $subResult = $this->calculator->sub($value, self::ZERO_C_TO_K);
         $result = $this->calculator->round($subResult, $precision);

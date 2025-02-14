@@ -32,7 +32,7 @@ final class ToFeet extends AbstractFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $result = $this->calculator->mul($value, 31040000000000000);
 

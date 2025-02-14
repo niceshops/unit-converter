@@ -32,10 +32,10 @@ final class BadConverter extends Exception
     /**
      * Throw a new exception for a missing calculator
      *
-     * @param Exception $previous
+     * @param null|Exception $previous
      * @return self
      */
-    public static function missingCalculator(Exception $previous = null): Exception
+    public static function missingCalculator(?Exception $previous = null): Exception
     {
         return new static(
             'No calculator was found to perform mathematical operations with.',
@@ -47,10 +47,10 @@ final class BadConverter extends Exception
     /**
      * Throw a new exception for a missing registry
      *
-     * @param Exception $previous
+     * @param null|Exception $previous
      * @return self
      */
-    public static function missingRegistry(Exception $previous = null): Exception
+    public static function missingRegistry(?Exception $previous = null): Exception
     {
         return new static(
             'No registry was found to store and retrieve units of measure from.',

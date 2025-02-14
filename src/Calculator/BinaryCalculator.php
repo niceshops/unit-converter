@@ -37,7 +37,7 @@ class BinaryCalculator extends AbstractCalculator
     /**
      * {@inheritDoc}
      */
-    public function __construct(int $precision = null, int $roundingMode = null)
+    public function __construct(?int $precision = null, ?int $roundingMode = null)
     {
         if (extension_loaded('bcmath')) {
             parent::__construct($precision, $roundingMode);
@@ -226,7 +226,7 @@ class BinaryCalculator extends AbstractCalculator
      *
      * {@inheritDoc}
      */
-    public function round($value, int $precision = null)
+    public function round($value, ?int $precision = null)
     {
         return self::product(self::operand(
             (string) parent::round($value, $precision),

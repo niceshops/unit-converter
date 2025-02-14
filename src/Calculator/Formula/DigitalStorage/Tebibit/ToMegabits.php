@@ -32,7 +32,7 @@ final class ToMegabits extends AbstractFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $result = $this->calculator->mul($value, 1100000);
 

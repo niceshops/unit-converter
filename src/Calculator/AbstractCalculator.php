@@ -104,11 +104,11 @@ abstract class AbstractCalculator implements CalculatorInterface
      *
      * @link https://secure.php.net/manual/en/function.round.php
      *
-     * @param int $precision The number of decimal digits to round to.
-     * @param int $roundingMode The mode in which rounding occurs.
+     * @param int|null $precision The number of decimal digits to round to.
+     * @param int|null $roundingMode The mode in which rounding occurs.
      * @return self
      */
-    public function __construct(int $precision = null, int $roundingMode = null)
+    public function __construct(?int $precision = null, ?int $roundingMode = null)
     {
         $this->init(
             ($precision ?? self::DEFAULT_PRECISION),
@@ -276,7 +276,7 @@ abstract class AbstractCalculator implements CalculatorInterface
     /**
      * {@inheritDoc}
      */
-    public function round($value, int $precision = null)
+    public function round($value, ?int $precision = null)
     {
         self::invariant(
             static function ($operand): bool {
