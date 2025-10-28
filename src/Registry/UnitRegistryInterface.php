@@ -14,6 +14,7 @@ declare(strict_types = 1);
 
 namespace UnitConverter\Registry;
 
+use UnitConverter\Exception\BadUnit;
 use UnitConverter\Unit\UnitInterface;
 
 /**
@@ -56,13 +57,13 @@ interface UnitRegistryInterface
     /**
      * Return a one-dimensional array of currently supported units. Optionally
      * pass a string equal to a type of measurement (e.g. "length") to return
-     * only units of the specifed type.
+     * only units of the specified type.
      *
      * @api
-     * @param string $measurement
+     * @param string|null $measurement
      * @return array
      */
-    public function listUnits(string $measurement = null): array;
+    public function listUnits(?string $measurement = null): array;
 
     /**
      * Fetch a unit from the unit registry for use elsewhere.

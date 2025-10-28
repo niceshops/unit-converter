@@ -35,7 +35,7 @@ final class BadUnit extends Exception
     /**
      * Throw a new exception for a bad unit conversion attempt.
      */
-    public static function conversion(UnitInterface $from, UnitInterface $to, Exception $previous = null): Exception
+    public static function conversion(UnitInterface $from, UnitInterface $to, ?Exception $previous = null): Exception
     {
         return new self(
             sprintf(
@@ -54,10 +54,10 @@ final class BadUnit extends Exception
      * Throw a new exception for an un unkown self conversioin unit formula.
      *
      * @param string $symbol The symbol of the unit lacking a formula
-     * @param Exception $previous
+     * @param Exception|null $previous
      * @return Exception
      */
-    public static function formula(string $symbol, Exception $previous = null): Exception
+    public static function formula(string $symbol, ?Exception $previous = null): Exception
     {
         return new self(
             "Unknown conversion formula for {$symbol}",
@@ -70,11 +70,11 @@ final class BadUnit extends Exception
      * Throw a new exception for an unsupported scalar type of a unit's value.
      *
      * @param string $type The unsupported type that was attempted to be used.
-     * @param array $types (optional) An array of supported types to use in the message.
-     * @param Exception $previous
-     * @return self|Exception
+     * @param array|null $types (optional) An array of supported types to use in the message.
+     * @param Exception|null $previous
+     * @return Exception
      */
-    public static function scalar(string $type, array $types = null, Exception $previous = null): Exception
+    public static function scalar(string $type, ?array $types = null, ?Exception $previous = null): Exception
     {
         $message = "Cannot cast units to {$type}.";
 

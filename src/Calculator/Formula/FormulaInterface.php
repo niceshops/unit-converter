@@ -31,8 +31,8 @@ interface FormulaInterface
      * @param int|float|string $value
      * @param int|float|string $fromUnits
      * @param int|float|string $toUnits
-     * @param int $precision
+     * @param int|null $precision
      * @return int|float|string
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null);
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null);
 }

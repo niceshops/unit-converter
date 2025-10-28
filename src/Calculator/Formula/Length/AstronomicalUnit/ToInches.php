@@ -32,7 +32,7 @@ final class ToInches extends TemperatureFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $result = $this->calculator->mul($value, 5890000000000);
 

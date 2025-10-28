@@ -32,7 +32,7 @@ final class ToHands extends AbstractFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         $result = $this->calculator->mul($value, 303700000000000000);
 

@@ -96,10 +96,10 @@ interface CalculatorInterface
      *
      * @api
      * @param int|float|string $value The value to round
-     * @param int $precision The number of decimal digits to round to.
+     * @param int|null $precision The number of decimal digits to round to.
      * @return int|float|string
      */
-    public function round($value, int $precision = null);
+    public function round($value, ?int $precision = null);
 
     /**
      * Set default decimal precision for all math functions

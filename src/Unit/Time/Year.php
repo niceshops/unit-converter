@@ -26,10 +26,10 @@ class Year extends TimeUnit
     /**
      * Determines if the given (or current, if non supplied) year is a leap year.
      *
-     * @param integer $year The year being checked.
+     * @param int|null $year The year being checked.
      * @return boolean
      */
-    public static function isLeapYear(int $year = null): bool
+    public static function isLeapYear(?int $year = null): bool
     {
         $year = ($year ?? date('Y'));
 

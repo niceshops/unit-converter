@@ -20,6 +20,7 @@ use Countable;
 use IteratorAggregate;
 use JsonSerializable;
 use Traversable;
+use UnitConverter\Unit\UnitInterface;
 
 /**
  * A custom data structure to help perform robust operations on many items.
@@ -43,9 +44,9 @@ final class Collection implements ArrayAccess, Countable, IteratorAggregate, Jso
     /**
      * The public constructor for the Collection class.
      *
-     * @param UnitInterface[] $store A collection of objects that implement the UnitInterface.
+     * @param UnitInterface[]|null $store A collection of objects that implement the UnitInterface.
      */
-    public function __construct(array $store = null)
+    public function __construct(?array $store = null)
     {
         $this->store = $store ?? [];
     }
@@ -87,7 +88,7 @@ final class Collection implements ArrayAccess, Countable, IteratorAggregate, Jso
      * @param callable|null $callback
      * @return static
      */
-    public function filter(callable $callback = null): Collection
+    public function filter(?callable $callback = null): Collection
     {
         if ($callback) {
             return new static(array_filter($this->store, $callback, ARRAY_FILTER_USE_BOTH));

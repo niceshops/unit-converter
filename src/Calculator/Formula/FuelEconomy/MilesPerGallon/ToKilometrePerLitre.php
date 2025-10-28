@@ -33,7 +33,7 @@ class ToKilometrePerLitre extends AbstractFormula
     /**
      * {@inheritDoc}
      */
-    public function describe($value, $fromUnits, $toUnits, int $precision = null)
+    public function describe($value, $fromUnits, $toUnits, ?int $precision = null)
     {
         // XXX: this formula assumes all calculators can accept strings, as it's the safest type.
         $addResult = $this->calculator->mul(self::MAGIC_NUMBER, $value);

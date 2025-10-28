@@ -123,11 +123,11 @@ abstract class AbstractUnit implements UnitInterface
      * calculator (BCMath).
      *
      * @param UnitInterface $unit An instance of the unit being converted to.
-     * @param integer $precision The precision to calculate to.
+     * @param int|null $precision The precision to calculate to.
      * @param boolean $binary Are we using BCMath?
      * @return int|float|string
      */
-    public function as(UnitInterface $unit, int $precision = null, bool $binary = false)
+    public function as(UnitInterface $unit, ?int $precision = null, bool $binary = false)
     {
         return \UnitConverter\UnitConverter::createBuilder()
             ->{'add'.(($binary) ? 'Binary' : 'Simple').'Calculator'}() # ¯\_(ツ)_/¯

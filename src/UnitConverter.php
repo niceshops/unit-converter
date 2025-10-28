@@ -192,7 +192,7 @@ class UnitConverter implements UnitConverterInterface
     /**
      * @return static
      */
-    public function convert($value, int $precision = null): UnitConverterInterface
+    public function convert($value, ?int $precision = null): UnitConverterInterface
     {
         $this->precision = $precision;
         $this->convert = $value;
@@ -438,12 +438,11 @@ class UnitConverter implements UnitConverterInterface
     /**
      * Add an entry to the conversion calculation log.
      *
-     * @internal
      * @param int|float|string $result
-     * @param string $calculation
+     * @param string|null $calculation
      * @return void
      */
-    protected function writeLog($result, string $calculation = null): void
+    protected function writeLog($result, ?string $calculation = null): void
     {
         if ($this->loggingEnabled and $calculation) {
             $this->log[$this->getConversionHash()] = [

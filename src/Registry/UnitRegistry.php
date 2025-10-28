@@ -82,7 +82,7 @@ class UnitRegistry implements UnitRegistryInterface
     /**
      * {@inheritDoc}
      */
-    public function listUnits(string $measurement = null): array
+    public function listUnits(?string $measurement = null): array
     {
         if ($measurement) {
             return array_keys($this->store->get($measurement));

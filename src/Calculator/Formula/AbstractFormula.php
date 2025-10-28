@@ -57,10 +57,10 @@ abstract class AbstractFormula implements FormulaInterface
     /**
      * Public constructor method.
      *
-     * @param CalculatorInterface $calculator
+     * @param CalculatorInterface|null $calculator
      * @return self
      */
-    public function __construct(CalculatorInterface $calculator = null)
+    public function __construct(?CalculatorInterface $calculator = null)
     {
         $this->calculator = $calculator;
     }
@@ -80,7 +80,7 @@ abstract class AbstractFormula implements FormulaInterface
     /**
      * {@inheritDoc}
      */
-    abstract public function describe($value, $fromUnits, $toUnits, int $precision = null);
+    abstract public function describe($value, $fromUnits, $toUnits, ?int $precision = null);
 
     /**
      * Explicitly sets the calculator for a formula.

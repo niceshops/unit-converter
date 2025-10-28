@@ -31,10 +31,10 @@ final class BadMeasurement extends Exception
      * Throw a new exception for an unknown type of measurement.
      *
      * @param string $measurement The type of measurement that caused the error.
-     * @param Exception $previous
+     * @param Exception|null $previous
      * @return self
      */
-    public static function unknown(string $measurement, Exception $previous = null): Exception
+    public static function unknown(string $measurement, ?Exception $previous = null): Exception
     {
         return new self(
             "Unknown type of measurement, '{$measurement}'",
